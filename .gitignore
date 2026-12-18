@@ -1,0 +1,10 @@
+/DATA/
+/Output/
+/Hallucination/
+/agent_output/
+/json_images/
+__pycache__/
+*.pyc
+.env
+*.pt
+*.pth

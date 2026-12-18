@@ -1,0 +1,21 @@
+# ============================================================
+# json_select — 从 grounding 回写后的 json 中筛出失败 items
+# 用法: python json_select.py --config json_select.yaml
+# yaml 默认路径: json_select.yaml (与脚本同级)
+# ============================================================
+
+# --- 筛选配置 ---
+select:
+  # 输入 json（顶层为数组，每元素含 image_path 与 captions.occupants/items）
+  input_json: "/home/linzecheng/Project_HUAWEI/Output/captions_LLM.json"
+  # 复制图片与写清单的目标文件夹
+  output_dir: "/home/linzecheng/Project_HUAWEI/json_images"
+  # confidence <= threshold 视为失败（grounding 失败通常写 0.0）
+  threshold: 0.0
+  # 图片路径字段名；填 null 表示自动：优先取顶层 image_path，找不到再递归探测常见字段
+  image_key: null
+
+# --- 输出配置 ---
+output:
+  # 失败明细清单的文件名（写入 output_dir 下）
+  summary_name: "failed_summary.json"

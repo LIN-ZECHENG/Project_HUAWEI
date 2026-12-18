@@ -1,0 +1,48 @@
+# ============================================================
+# sam3_demo — 推理配置文件
+# ============================================================
+# --- 推理输入 ---
+inference:
+  # 输入图片路径
+  image: "/home/linzecheng/Project_HUAWEI/Output/img/200205115409_1021_cs01_p05_I2I_a00_c00_q000_p04_E4c_a00_c01_q000_RGB.png"
+  # 推理 Prompt
+  prompt: "一本绿色封面的书 在一位棕色头发、戴眼镜的女士手中"
+  # 是否开启 debug 模式
+  debug: true
+  # 输出目录
+  output_dir: "/home/linzecheng/Project_HUAWEI/agent_output"
+
+
+
+# --- CUDA 配置 ---
+cuda:
+  # 使用的 GPU 设备编号
+  visible_devices: "1"
+
+# --- SAM3 模型配置 ---
+sam3:
+  # SAM3 模型检查点路径
+  checkpoint_path: "/home/linzecheng/model/SAM3/sam3.pt"
+  # 是否从 HuggingFace 加载
+  load_from_hf: false
+  # 置信度阈值
+  confidence_threshold: 0.1
+
+# --- LLM 模型配置 ---
+llm:
+  # 使用的模型名称（需在 configs 中定义）
+  model_name: "qwen3_vl_8b_instruct"
+  # LLM API Key
+  api_key: "DUMMY_API_KEY"
+  # 可用的 LLM 配置集合
+  configs:
+    qwen3_vl_8b_instruct:
+      provider: "vllm"
+      model: "Qwen3-VL-8B-Instruct"
+
+# --- LLM 服务器配置 ---
+llm_server:
+  # vLLM 服务地址
+  vllm_url: "http://127.0.0.1:8001/v1"
+  # 默认服务地址（非 vLLM 时使用）
+  default_url: ""

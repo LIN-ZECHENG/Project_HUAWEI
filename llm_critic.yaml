@@ -1,0 +1,51 @@
+# ============================================================
+# llm_critic — 独立 MLLM 存在性判定器（critic）配置
+# ============================================================
+# 用法：python llm_critic.py [--config llm_critic.yaml]
+# ============================================================
+
+# --- 数据输入输出 ---
+data:
+  # 输入 captions.json 路径（list 格式，每个 sample 含 image_path 与 captions）
+  input_json: "/home/linzecheng/Project_HUAWEI/Output/captions.json"
+  # 输出 json 路径（会原地回写 confidence）
+  output_json: "/home/linzecheng/Project_HUAWEI/Output/captions_LLM.json"
+
+# --- 判定 prompt 模板（txt 导入）---
+prompt:
+  # 模板文件；支持占位符：{entity}=position+caption
+  file: "configs/llm_critic_prompt.txt"
+
+# --- 推理控制 ---
+runtime:
+  # 推理后端：local（transformers 本地加载，同 caption.py）或 vllm（OpenAI 兼容服务）
+  backend: "local"
+  # 打印每个 entity 的判定 prompt
+  debug: false
+  # 只处理前 N 个样本；null 表示不限制
+  limit: null
+  # 每个样本最多处理多少个 entity；null 表示不限制
+  max_entities_per_sample: null
+  # 单次生成的最大 token 数（回答仅为一个连续数值，256 已足够）
+  max_tokens: 256
+  # 采样温度
+  temperature: 0.0
+
+# --- MLLM（本地模型）---
+# local 后端使用；与 caption.yaml 的 model 保持一致
+model:
+  path: "/home/linzecheng/model/Qwen3-VL-8B-Instruct"
+
+# --- LLM ---
+llm:
+  # local 后端：本地模型目录（也可直接填 model.path）
+  model_path: "/home/linzecheng/model/Qwen3-VL-8B-Instruct"
+  # local 后端加载设备（"auto" / "cuda:0" / "cpu"）
+  device: "auto"
+  # vllm 后端（backend: vllm 时生效，无需启动本地 MLLM）
+  # vLLM 中注册的模型名（需与启动参数 --served-model-name 一致）
+  model: "Qwen3-VL-8B-Instruct"
+  # API key（本地 vLLM 可随意填）
+  api_key: "DUMMY_API_KEY"
+  # LLM 服务地址
+  server_url: "http://127.0.0.1:8001/v1"

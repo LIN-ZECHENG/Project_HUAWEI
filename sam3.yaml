@@ -1,0 +1,58 @@
+# ============================================================
+# sam3 — 批量 grounding 推理配置
+# ============================================================
+# 用法：python sam3.py [--config sam3.yaml]
+# ============================================================
+
+# --- 数据输入输出 ---
+data:
+  # 输入 captions.json 路径（list 格式，每个 sample 含 image_path 与 captions）
+  input_json: "/home/linzecheng/Project_HUAWEI/Output/captions.json"
+  # 输出 pred.json 路径（会原地写回 confidence / pred_scores）
+  output_json: "/home/linzecheng/Project_HUAWEI/Output/captions_sam3.json"
+  # 每个 entity 的原始 grounding 结果保存目录
+  raw_output_dir: "/home/linzecheng/Project_HUAWEI/agent_output/batch_grounding"
+  # SAM3 agent 运行过程文件保存目录
+  agent_runtime_dir: "/home/linzecheng/Project_HUAWEI/agent_output/batch_grounding_runtime"
+
+# --- 推理控制 ---
+runtime:
+  # 开启 agent debug 输出
+  debug: false
+  # 额外保存每个 entity 的渲染图
+  save_rendered: false
+  # 不复用已存在的单 entity 原始结果，强制重新推理
+  no_resume: false
+  # 只处理前 N 个样本；null 表示不限制
+  limit: null
+  # 每个样本最多处理多少个 entity；null 表示不限制
+  max_entities_per_sample: null
+  # agent 最大循环轮次（对应 agent_inference 的 max_generations）
+  max_generations: 20
+
+# --- CUDA ---
+cuda:
+  # CUDA_VISIBLE_DEVICES 的值
+  visible_devices: "1"
+
+# --- SAM3 模型 ---
+sam3:
+  # SAM3 模型检查点路径
+  checkpoint_path: "/home/linzecheng/model/SAM3/sam3.pt"
+  # 是否从 HuggingFace 加载
+  load_from_hf: false
+  # 置信度阈值
+  confidence_threshold: 0.5
+
+# --- LLM ---
+llm:
+  # vLLM 中注册的模型名（需与启动参数 --served-model-name 一致）
+  model: "Qwen3-VL-8B-Instruct"
+  # API key（本地 vLLM 可随意填）
+  api_key: "DUMMY_API_KEY"
+  # provider
+  provider: "vllm"
+  # 业务侧别名
+  name: "qwen3_vl_8b_instruct"
+  # LLM 服务地址
+  server_url: "http://127.0.0.1:8001/v1"

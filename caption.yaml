@@ -1,0 +1,33 @@
+# ============================================================
+# Caption Generator — 全局配置文件
+# ============================================================
+
+# --- 图片输入 ---
+input:
+  # 输入媒体文件夹路径（支持相对路径和绝对路径）
+  image_dir: "/home/linzecheng/Project_HUAWEI/201012134307_1181_cs04_p08_E4i_a18_c00_q000_s14_E4a_xxx_g00_q000_RGB.png"
+  # 是否递归扫描子文件夹
+  recursive: true
+  # 视频抽帧间隔（秒）
+  video_frame_interval_seconds: 60
+
+# --- 本地模型 ---
+model:
+  # 本地 Qwen3-VL 模型目录
+  path: "/home/linzecheng/model/Qwen3-VL-8B-Instruct"
+
+# --- Prompt ---
+prompt:
+  # prompt 文件路径
+  file: "configs/prompt_v1.txt"
+  # file: "configs/prompt.txt"
+
+# --- 生成参数 ---
+generation:
+  # 单次生成的最大 token 数；设为 null 表示不在项目侧限制
+  max_new_tokens: 1280000
+
+# --- 输出 ---
+output:
+  # 输出 JSON 路径
+  json_path: "Output/captions.json"
